@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VintageLens</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:30px}
+.logo{color:#c9a96e}
+.card{background:#191919;border:1px solid #333;border-radius:20px;padding:20px;margin-top:22px}
+.scan{height:210px;border:2px dashed #777;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px}
+button{background:#d3b47a;color:#111;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:bold;width:100%;margin-top:15px}
+input{display:none}
+#preview{width:100%;border-radius:15px;margin-top:15px;display:none}
+.muted{color:#999}
+</style>
+</head>
+<body>
+<header>
+<h1 class="logo">VintageLens.</h1>
+<span>✦ PREMIUM</span>
+</header>
+
+<h2>Discover your vintage.</h2>
+<p class="muted">Identify. Discover. Collect.</p>
+
+<div class="card">
+<h3>Scan your clothing</h3>
+<label class="scan" for="photo">
+<span style="font-size:45px">📸</span>
+<strong>Tap to upload a photo</strong>
+<span class="muted">Choose clothing from your iPhone</span>
+</label>
+<input id="photo" type="file" accept="image/*" capture="environment">
+<img id="preview">
+<button onclick="scan()">Identify clothing →</button>
+<p id="result" class="muted"></p>
+</div>
+
+<div class="card">
+<h3>My Closet 👕</h3>
+<p class="muted">Your vintage collection starts here.</p>
+</div>
+
+<div class="card">
+<h3>Explore Vintage</h3>
+<p>Discover unique fashion and timeless styles.</p>
+</div>
+
+<script>
+const photo=document.getElementById('photo');
+photo.onchange=()=>{
+const file=photo.files[0];
+if(!file)return;
+const img=document.getElementById('preview');
+img.src=URL.createObjectURL(file);
+img.style.display='block';
+document.getElementById('result').textContent='Photo ready!';
+};
+function scan(){
+if(!photo.files.length){
+alert('Upload a clothing photo first!');
+return;
+}
+document.getElementById('result').textContent=
+'Photo uploaded! AI identification will be connected in the next step.';
+}
+</script>
+</body>
+</html>
